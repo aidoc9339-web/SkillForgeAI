@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SkillForge AI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body style="--accent: #76e6d7">
+    <header>
+      <nav>
+        <svg
+          viewBox="0 0 40 40"
+          width="35"
+          height="35"
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="2.6"
+        >
+          <path d="M20 2 37 12v16L20 38 3 28V12Z" />
+          <path d="M12 26 27 11M12 15l5 5M20 22l5 5" />
+        </svg>
+        <b>SkillForge AI</b><small class="tag">1.0 / LOCAL</small
+        ><button id="lang" class="right"></button><button id="reset"></button
+        ><button id="open"></button><button id="save" class="primary"></button>
+      </nav>
+    </header>
+    <main>
+      <div class="line">
+        <h1 id="headline"></h1>
+        <button id="undo" class="right"></button><button id="json"></button
+        ><button id="special"></button>
+      </div>
+      <div id="error" role="alert"></div>
+      <div class="stats" id="stats"></div>
+      <div class="grid">
+        <div>
+          <article>
+            <div class="line">
+              <h2 id="title"></h2>
+              <span class="right tag" id="status"></span>
+            </div>
+            <div class="line" id="media"></div>
+            <div id="plot"></div>
+            <div id="range"></div>
+            <div id="why" class="note"></div>
+          </article>
+          <article>
+            <div class="line">
+              <h2 id="heading"></h2>
+              <button id="add" class="right"></button>
+            </div>
+            <div id="list"></div>
+          </article>
+        </div>
+        <div>
+          <article>
+            <div class="line">
+              <h2 id="settings"></h2>
+              <button class="right primary" id="apply"></button>
+            </div>
+            <select id="picker"></select>
+            <div id="props"></div>
+            <p id="help" class="note"></p>
+          </article>
+          <article>
+            <div class="line">
+              <h2 id="export"></h2>
+              <button id="report" class="right"></button>
+            </div>
+            <div id="downloads" class="line">
+              <select id="target"></select
+              ><button id="download">↓</button>
+            </div>
+            <details>
+              <summary id="view"></summary>
+              <pre id="log"></pre>
+            </details>
+          </article>
+        </div>
+      </div>
+      <dialog id="modal">
+        <h2 id="caption"></h2>
+        <p class="note" id="tip"></p>
+        <textarea id="editor" rows="20" spellcheck="false"></textarea>
+        <p id="alert"></p>
+        <div class="line">
+          <button id="cancel"></button
+          ><button id="accept" class="right primary"></button>
+        </div>
+      </dialog>
+    </main>
+    <script src="core.js"></script>
+    <script src="demo.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

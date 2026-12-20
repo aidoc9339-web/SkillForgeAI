@@ -1,0 +1,11 @@
+{
+  "skills": [
+    {
+      "id": "frost",
+      "name": "Frost",
+      "damage": 80,
+      "hits": 3,
+      "intervalMs": 120
+    }
+  ]
+}

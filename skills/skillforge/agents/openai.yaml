@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillForge AI"
+  short_description: "Author, validate and compile portable 2D attack specs"
+  default_prompt: "Use $skillforge to draft and validate a portable skill catalog from my design brief."

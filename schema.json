@@ -1,0 +1,191 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^\\S(?:[^\\u0000-\\u001f]*\\S)?$",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "effect": {
+            "enum": [
+              "nova",
+              "slash",
+              "fire",
+              "bolt",
+              "void",
+              "comet",
+              "blade",
+              "star",
+              "shield",
+              "heal"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "damage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "cooldownMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600000
+          },
+          "mana": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "intervalMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600000
+          },
+          "delayMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600000
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600000
+          },
+          "lockMs": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 600000
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 1000000
+          },
+          "x": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          },
+          "targets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "critPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "critMult": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "growthPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "ampPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "ampMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600000
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "effect",
+          "color",
+          "damage",
+          "cooldownMs",
+          "mana",
+          "hits",
+          "intervalMs",
+          "delayMs",
+          "endMs",
+          "lockMs",
+          "radius",
+          "x",
+          "y",
+          "targets",
+          "critPct",
+          "critMult",
+          "growthPct",
+          "ampPct",
+          "ampMs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "rotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^\\S(?:[^\\u0000-\\u001f]*\\S)?$",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "priority": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+            },
+            "minItems": 1,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "name",
+          "priority"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "version",
+    "skills",
+    "rotations"
+  ],
+  "additionalProperties": false
+}

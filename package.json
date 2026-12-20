@@ -1,0 +1,15 @@
+{
+  "name": "skillforge",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "bin": {
+    "skillforge": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
